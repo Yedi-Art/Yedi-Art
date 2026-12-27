@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成就系统</title>
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --bg: #f0fbfc;
+    --glow-1: rgba(34, 211, 238, .26);
+    --glow-2: rgba(8, 145, 178, .18);
+
+    --text: #123c47;
+    --text-2: #22525d;
+    --muted: #6b8a93;
+    --muted-2: #4d7e89;
+
+    --primary: #22d3ee;
+    --primary-2: #0891b2;
+    --primary-3: #0e7490;
+
+    --soft: rgba(6, 182, 212, .12);
+    --line: rgba(8, 145, 178, .20);
+    --line-strong: rgba(6, 182, 212, .45);
+
+    --card-bg: rgba(255, 255, 255, .88);
+    --card-bg-hover: #ffffff;
+    --card-shadow: rgba(8, 90, 110, .10);
+    --card-shadow-2: rgba(8, 90, 110, .18);
+
+    --header-g1: #0e7490;
+    --header-g2: #06b6d4;
+    --header-g3: #67e8f9;
+
+    --entry-g1: #22d3ee;
+    --entry-g2: #0891b2;
+    --entry-g3: #0e7490;
+    --entry-glow: rgba(34, 211, 238, .45);
+
+    --icon-bg: #ecfeff;
+    --icon-text: #4d8b97;
+
+    --unlocked-bg-1: rgba(34, 211, 238, .14);
+    --unlocked-bg-2: rgba(255, 255, 255, .92);
+    --unlocked-border: rgba(6, 182, 212, .52);
+    --unlocked-shadow: rgba(6, 182, 212, .22);
+    --unlocked-icon-1: #22d3ee;
+    --unlocked-icon-2: #0891b2;
+
+    --badge-bg: rgba(6, 182, 212, .14);
+    --badge-border: rgba(6, 182, 212, .42);
+    --badge-text: #0e7490;
+
+    --backdrop: rgba(8, 40, 48, .46);
+    --modal-bg: #ffffff;
+
+    --letter-bg-1: #ffffff;
+    --letter-bg-2: #f6feff;
+    --letter-line: rgba(6, 182, 212, .16);
+    --letter-text: #164e63;
+    --letter-accent: #0e7490;
+
+    --toast-bg: rgba(255, 255, 255, .96);
+    --toast-text: #0e7490;
+    --toast-border: rgba(6, 182, 212, .48);
+
+    --detail-bg: rgba(6, 182, 212, .06);
+    --input-bg: #f4fdff;
+  }
+
+  body[data-theme="linen"] {
+    --bg: #f7f4ee;
+    --glow-1: rgba(184, 169, 138, .30);
+    --glow-2: rgba(150, 132, 105, .20);
+    --text: #3f372c;
+    --text-2: #4f4638;
+    --muted: #8a7f6d;
+    --muted-2: #746a59;
+    --primary: #a8956f;
+    --primary-2: #82714f;
+    --primary-3: #6d5f47;
+    --soft: rgba(138, 122, 94, .14);
+    --line: rgba(138, 122, 94, .28);
+    --line-strong: rgba(138, 122, 94, .55);
+    --card-bg: rgba(255, 253, 248, .92);
+    --card-bg-hover: #fffdf8;
+    --card-shadow: rgba(90, 78, 58, .10);
+    --card-shadow-2: rgba(90, 78, 58, .18);
+    --header-g1: #6d5f47;
+    --header-g2: #8a7a5e;
+    --header-g3: #c9bda4;
+    --entry-g1: #c9bda4;
+    --entry-g2: #a89573;
+    --entry-g3: #7d6c50;
+    --entry-glow: rgba(168, 149, 115, .45);
+    --icon-bg: #f5f0e6;
+    --icon-text: #8a7a5e;
+    --unlocked-bg-1: rgba(184, 169, 138, .20);
+    --unlocked-bg-2: rgba(255, 253, 248, .95);
+    --unlocked-border: rgba(138, 122, 94, .55);
+    --unlocked-shadow: rgba(138, 122, 94, .22);
+    --unlocked-icon-1: #c9bda4;
+    --unlocked-icon-2: #8a7a5e;
+    --badge-bg: rgba(138, 122, 94, .14);
+    --badge-border: rgba(138, 122, 94, .45);
+    --badge-text: #6d5f47;
+    --backdrop: rgba(50, 42, 30, .45);
+    --modal-bg: #fffdf8;
+    --letter-bg-1: #fffdf8;
+    --letter-bg-2: #f8f4ea;
+    --letter-line: rgba(138, 122, 94, .18);
+    --letter-text: #4a4032;
+    --letter-accent: #6d5f47;
+    --toast-bg: rgba(255, 253, 248, .97);
+    --toast-text: #6d5f47;
+    --toast-border: rgba(138, 122, 94, .50);
+    --detail-bg: rgba(138, 122, 94, .08);
+    --input-bg: #f7f2e9;
+  }
+
+  body[data-theme="sakura"] {
+    --bg: #fff8f9;
+    --glow-1: rgba(244, 166, 184, .30);
+    --glow-2: rgba(243, 217, 139, .22);
+    --text: #4a2d35;
+    --text-2: #5c3a44;
+    --muted: #a0808a;
+    --muted-2: #8a6670;
+    --primary: #e88aa4;
+    --primary-2: #cc6c88;
+    --primary-3: #b3576f;
+    --soft: rgba(232, 138, 164, .16);
+    --line: rgba(204, 108, 136, .26);
+    --line-strong: rgba(204, 108, 136, .55);
+    --card-bg: rgba(255, 255, 255, .90);
+    --card-bg-hover: #ffffff;
+    --card-shadow: rgba(120, 70, 85, .10);
+    --card-shadow-2: rgba(120, 70, 85, .18);
+    --header-g1: #b3576f;
+    --header-g2: #e08fa6;
+    --header-g3: #f3d98b;
+    --entry-g1: #f6b6c6;
+    --entry-g2: #e5859f;
+    --entry-g3: #c96a85;
+    --entry-glow: rgba(240, 163, 184, .50);
+    --icon-bg: #fff2f5;
+    --icon-text: #c9798f;
+    --unlocked-bg-1: rgba(243, 217, 139, .28);
+    --unlocked-bg-2: rgba(255, 255, 255, .95);
+    --unlocked-border: rgba(204, 108, 136, .50);
+    --unlocked-shadow: rgba(204, 108, 136, .20);
+    --unlocked-icon-1: #f6b6c6;
+    --unlocked-icon-2: #d2718c;
+    --badge-bg: rgba(243, 217, 139, .34);
+    --badge-border: rgba(210, 170, 60, .50);
+    --badge-text: #8a6a1f;
+    --backdrop: rgba(60, 30, 40, .42);
+    --modal-bg: #ffffff;
+    --letter-bg-1: #ffffff;
+    --letter-bg-2: #fff6f8;
+    --letter-line: rgba(204, 108, 136, .18);
+    --letter-text: #5c3a44;
+    --letter-accent: #b3576f;
+    --toast-bg: rgba(255, 255, 255, .97);
+    --toast-text: #b3576f;
+    --toast-border: rgba(204, 108, 136, .55);
+    --detail-bg: rgba(232, 138, 164, .10);
+    --input-bg: #fff5f7;
+  }
+
+  body[data-theme="pine"] {
+    --bg: #eef7f6;
+    --glow-1: rgba(47, 143, 107, .18);
+    --glow-2: rgba(217, 164, 65, .14);
+    --text: #103c42;
+    --text-2: #1d4f57;
+    --muted: #5e8388;
+    --muted-2: #477278;
+    --primary: #0e8f9e;
+    --primary-2: #0a6f7d;
+    --primary-3: #0a5a66;
+    --soft: rgba(14, 143, 158, .12);
+    --line: rgba(10, 111, 125, .22);
+    --line-strong: rgba(14, 143, 158, .50);
+    --card-bg: rgba(255, 255, 255, .90);
+    --card-bg-hover: #ffffff;
+    --card-shadow: rgba(10, 70, 80, .10);
+    --card-shadow-2: rgba(10, 70, 80, .18);
+    --header-g1: #0a5a66;
+    --header-g2: #0e8f9e;
+    --header-g3: #7fd7e0;
+    --entry-g1: #17a2b2;
+    --entry-g2: #0a6f7d;
+    --entry-g3: #0a4f59;
+    --entry-glow: rgba(14, 143, 158, .42);
+    --icon-bg: #eaf7f8;
+    --icon-text: #3d7f88;
+    --unlocked-bg-1: rgba(47, 143, 107, .16);
+    --unlocked-bg-2: rgba(255, 255, 255, .95);
+    --unlocked-border: rgba(47, 143, 107, .50);
+    --unlocked-shadow: rgba(47, 143, 107, .20);
+    --unlocked-icon-1: #43b18a;
+    --unlocked-icon-2: #2f8f6b;
+    --badge-bg: rgba(217, 164, 65, .18);
+    --badge-border: rgba(217, 164, 65, .50);
+    --badge-text: #8a6417;
+    --backdrop: rgba(8, 40, 44, .46);
+    --modal-bg: #ffffff;
+    --letter-bg-1: #ffffff;
+    --letter-bg-2: #f2fbfa;
+    --letter-line: rgba(14, 143, 158, .16);
+    --letter-text: #14494f;
+    --letter-accent: #0a5a66;
+    --toast-bg: rgba(255, 255, 255, .97);
+    --toast-text: #0a6f7d;
+    --toast-border: rgba(14, 143, 158, .50);
+    --detail-bg: rgba(14, 143, 158, .07);
+    --input-bg: #f1fbfb;
+  }
+
+  body[data-theme="macaron"] {
+    --bg: #fdf6fb;
+    --glow-1: rgba(240, 166, 192, .28);
+    --glow-2: rgba(184, 214, 255, .28);
+    --text: #463a52;
+    --text-2: #564a63;
+    --muted: #9b8ca8;
+    --muted-2: #847596;
+    --primary: #ec93b4;
+    --primary-2: #a78bd1;
+    --primary-3: #8e7ab8;
+    --soft: rgba(236, 147, 180, .18);
+    --line: rgba(167, 139, 209, .30);
+    --line-strong: rgba(167, 139, 209, .58);
+    --card-bg: rgba(255, 255, 255, .90);
+    --card-bg-hover: #ffffff;
+    --card-shadow: rgba(120, 90, 140, .10);
+    --card-shadow-2: rgba(120, 90, 140, .18);
+    --header-g1: #b372a6;
+    --header-g2: #8aa6e8;
+    --header-g3: #f0c96a;
+    --entry-g1: #f7b7cd;
+    --entry-g2: #c4a8e8;
+    --entry-g3: #9ec5f2;
+    --entry-glow: rgba(236, 147, 180, .48);
+    --icon-bg: #fdf2f8;
+    --icon-text: #b98fb8;
+    --unlocked-bg-1: rgba(184, 230, 217, .24);
+    --unlocked-bg-2: rgba(255, 255, 255, .95);
+    --unlocked-border: rgba(167, 139, 209, .55);
+    --unlocked-shadow: rgba(167, 139, 209, .22);
+    --unlocked-icon-1: #ec93b4;
+    --unlocked-icon-2: #a78bd1;
+    --badge-bg: rgba(255, 230, 167, .35);
+    --badge-border: rgba(230, 190, 100, .55);
+    --badge-text: #8a6a2a;
+    --backdrop: rgba(60, 45, 75, .42);
+    --modal-bg: #ffffff;
+    --letter-bg-1: #ffffff;
+    --letter-bg-2: #fff6fb;
+    --letter-line: rgba(167, 139, 209, .18);
+    --letter-text: #564a63;
+    --letter-accent: #8e7ab8;
+    --toast-bg: rgba(255, 255, 255, .97);
+    --toast-text: #8e7ab8;
+    --toast-border: rgba(167, 139, 209, .55);
+    --detail-bg: rgba(236, 147, 180, .10);
+    --input-bg: #fdf5ff;
+  }
+
+  body[data-theme="campus"] {
+    --bg: #fbf9f3;
+    --glow-1: rgba(47, 74, 107, .12);
+    --glow-2: rgba(200, 180, 130, .14);
+    --text: #243044;
+    --text-2: #33415a;
+    --muted: #7d8798;
+    --muted-2: #657187;
+    --primary: #3a5a80;
+    --primary-2: #2b4566;
+    --primary-3: #1d324c;
+    --soft: rgba(43, 69, 102, .10);
+    --line: rgba(43, 69, 102, .22);
+    --line-strong: rgba(43, 69, 102, .48);
+    --card-bg: rgba(255, 255, 255, .92);
+    --card-bg-hover: #ffffff;
+    --card-shadow: rgba(25, 40, 60, .10);
+    --card-shadow-2: rgba(25, 40, 60, .18);
+    --header-g1: #1d324c;
+    --header-g2: #3a5a80;
+    --header-g3: #9fb6cf;
+    --entry-g1: #6f8fb5;
+    --entry-g2: #3a5a80;
+    --entry-g3: #1d324c;
+    --entry-glow: rgba(47, 74, 107, .42);
+    --icon-bg: #f4f1e8;
+    --icon-text: #3a5a80;
+    --unlocked-bg-1: rgba(47, 74, 107, .12);
+    --unlocked-bg-2: rgba(255, 255, 255, .95);
+    --unlocked-border: rgba(43, 69, 102, .45);
+    --unlocked-shadow: rgba(43, 69, 102, .18);
+    --unlocked-icon-1: #6f8fb5;
+    --unlocked-icon-2: #2b4566;
+    --badge-bg: rgba(200, 180, 130, .25);
+    --badge-border: rgba(170, 145, 90, .50);
+    --badge-text: #6b552a;
+    --backdrop: rgba(25, 35, 50, .42);
+    --modal-bg: #fffdf8;
+    --letter-bg-1: #fffdf8;
+    --letter-bg-2: #faf6ea;
+    --letter-line: rgba(43, 69, 102, .15);
+    --letter-text: #2b3442;
+    --letter-accent: #1d324c;
+    --toast-bg: rgba(255, 253, 248, .97);
+    --toast-text: #1d324c;
+    --toast-border: rgba(43, 69, 102, .50);
+    --detail-bg: rgba(43, 69, 102, .07);
+    --input-bg: #fbf8f0;
+  }
+
+  body[data-theme="macaron-blue"] {
+    --bg: #f4f9ff;
+    --glow-1: rgba(127, 183, 232, .28);
+    --glow-2: rgba(255, 214, 224, .20);
+    --text: #34445c;
+    --text-2: #44556f;
+    --muted: #8a9ab3;
+    --muted-2: #7186a3;
+    --primary: #7fb7e8;
+    --primary-2: #5a96cf;
+    --primary-3: #447bb0;
+    --soft: rgba(127, 183, 232, .18);
+    --line: rgba(90, 150, 207, .28);
+    --line-strong: rgba(90, 150, 207, .56);
+    --card-bg: rgba(255, 255, 255, .90);
+    --card-bg-hover: #ffffff;
+    --card-shadow: rgba(60, 100, 140, .10);
+    --card-shadow-2: rgba(60, 100, 140, .18);
+    --header-g1: #447bb0;
+    --header-g2: #7fb7e8;
+    --header-g3: #b8e0f7;
+    --entry-g1: #a8d4f5;
+    --entry-g2: #7fb7e8;
+    --entry-g3: #5a96cf;
+    --entry-glow: rgba(127, 183, 232, .50);
+    --icon-bg: #eef7ff;
+    --icon-text: #5a96cf;
+    --unlocked-bg-1: rgba(184, 224, 247, .28);
+    --unlocked-bg-2: rgba(255, 255, 255, .95);
+    --unlocked-border: rgba(90, 150, 207, .50);
+    --unlocked-shadow: rgba(90, 150, 207, .20);
+    --unlocked-icon-1: #9fd0f5;
+    --unlocked-icon-2: #5a96cf;
+    --badge-bg: rgba(255, 214, 224, .35);
+    --badge-border: rgba(230, 150, 170, .50);
+    --badge-text: #9a5b6e;
+    --backdrop: rgba(35, 55, 75, .42);
+    --modal-bg: #ffffff;
+    --letter-bg-1: #ffffff;
+    --letter-bg-2: #f5fbff;
+    --letter-line: rgba(90, 150, 207, .18);
+    --letter-text: #34445c;
+    --letter-accent: #447bb0;
+    --toast-bg: rgba(255, 255, 255, .97);
+    --toast-text: #447bb0;
+    --toast-border: rgba(90, 150, 207, .55);
+    --detail-bg: rgba(127, 183, 232, .12);
+    --input-bg: #f2f9ff;
+  }
+
+  body[data-theme="white-blue"] {
+    --bg: #f7fbff;
+    --glow-1: rgba(74, 144, 217, .18);
+    --glow-2: rgba(120, 180, 240, .14);
+    --text: #1e3a5f;
+    --text-2: #2c4a73;
+    --muted: #6b86a5;
+    --muted-2: #557391;
+    --primary: #4a90d9;
+    --primary-2: #2f6fb5;
+    --primary-3: #245a96;
+    --soft: rgba(74, 144, 217, .14);
+    --line: rgba(47, 111, 181, .22);
+    --line-strong: rgba(47, 111, 181, .50);
+    --card-bg: rgba(255, 255, 255, .92);
+    --card-bg-hover: #ffffff;
+    --card-shadow: rgba(30, 70, 110, .10);
+    --card-shadow-2: rgba(30, 70, 110, .18);
+    --header-g1: #245a96;
+    --header-g2: #4a90d9;
+    --header-g3: #a8d0f0;
+    --entry-g1: #7db8ef;
+    --entry-g2: #4a90d9;
+    --entry-g3: #2f6fb5;
+    --entry-glow: rgba(74, 144, 217, .45);
+    --icon-bg: #eef6ff;
+    --icon-text: #2f6fb5;
+    --unlocked-bg-1: rgba(168, 208, 240, .28);
+    --unlocked-bg-2: rgba(255, 255, 255, .95);
+    --unlocked-border: rgba(47, 111, 181, .50);
+    --unlocked-shadow: rgba(47, 111, 181, .20);
+    --unlocked-icon-1: #7db8ef;
+    --unlocked-icon-2: #2f6fb5;
+    --badge-bg: rgba(168, 208, 240, .35);
+    --badge-border: rgba(74, 144, 217, .55);
+    --badge-text: #245a96;
+    --backdrop: rgba(20, 45, 75, .42);
+    --modal-bg: #ffffff;
+    --letter-bg-1: #ffffff;
+    --letter-bg-2: #f4faff;
+    --letter-line: rgba(47, 111, 181, .16);
+    --letter-text: #1e3a5f;
+    --letter-accent: #245a96;
+    --toast-bg: rgba(255, 255, 255, .97);
+    --toast-text: #245a96;
+    --toast-border: rgba(47, 111, 181, .50);
+    --detail-bg: rgba(74, 144, 217, .08);
+    --input-bg: #f4faff;
+  }
+
+  body[data-theme="mono"] {
+    --bg: #f4f4f4;
+    --glow-1: rgba(0, 0, 0, .08);
+    --glow-2: rgba(120, 120, 120, .10);
+    --text: #222222;
+    --text-2: #333333;
+    --muted: #777777;
+    --muted-2: #555555;
+    --primary: #777777;
+    --primary-2: #444444;
+    --primary-3: #222222;
+    --soft: rgba(0, 0, 0, .07);
+    --line: rgba(0, 0, 0, .18);
+    --line-strong: rgba(0, 0, 0, .42);
+    --card-bg: rgba(255, 255, 255, .92);
+    --card-bg-hover: #ffffff;
+    --card-shadow: rgba(0, 0, 0, .08);
+    --card-shadow-2: rgba(0, 0, 0, .16);
+    --header-g1: #111111;
+    --header-g2: #555555;
+    --header-g3: #999999;
+    --entry-g1: #999999;
+    --entry-g2: #555555;
+    --entry-g3: #222222;
+    --entry-glow: rgba(0, 0, 0, .32);
+    --icon-bg: #f0f0f0;
+    --icon-text: #555555;
+    --unlocked-bg-1: rgba(0, 0, 0, .07);
+    --unlocked-bg-2: rgba(255, 255, 255, .95);
+    --unlocked-border: rgba(0, 0, 0, .42);
+    --unlocked-shadow: rgba(0, 0, 0, .16);
+    --unlocked-icon-1: #aaaaaa;
+    --unlocked-icon-2: #444444;
+    --badge-bg: rgba(0, 0, 0, .08);
+    --badge-border: rgba(0, 0, 0, .35);
+    --badge-text: #333333;
+    --backdrop: rgba(0, 0, 0, .45);
+    --modal-bg: #ffffff;
+    --letter-bg-1: #ffffff;
+    --letter-bg-2: #f7f7f7;
+    --letter-line: rgba(0, 0, 0, .12);
+    --letter-text: #222222;
+    --letter-accent: #111111;
+    --toast-bg: rgba(255, 255, 255, .97);
+    --toast-text: #222222;
+    --toast-border: rgba(0, 0, 0, .35);
+    --detail-bg: rgba(0, 0, 0, .05);
+    --input-bg: #f7f7f7;
+  }
+
+  body[data-theme="blue-red"] {
+    --bg: #f5f8fc;
+    --glow-1: rgba(74, 144, 217, .22);
+    --glow-2: rgba(217, 74, 74, .14);
+    --text: #1e3555;
+    --text-2: #2c466b;
+    --muted: #6b7f9c;
+    --muted-2: #556b87;
+    --primary: #4a90d9;
+    --primary-2: #2f6fb5;
+    --primary-3: #245a96;
+    --soft: rgba(74, 144, 217, .14);
+    --line: rgba(47, 111, 181, .22);
+    --line-strong: rgba(47, 111, 181, .50);
+    --card-bg: rgba(255, 255, 255, .92);
+    --card-bg-hover: #ffffff;
+    --card-shadow: rgba(30, 70, 110, .10);
+    --card-shadow-2: rgba(30, 70, 110, .18);
+    --header-g1: #245a96;
+    --header-g2: #4a90d9;
+    --header-g3: #e05a5a;
+    --entry-g1: #7db8ef;
+    --entry-g2: #4a90d9;
+    --entry-g3: #d94a4a;
+    --entry-glow: rgba(74, 144, 217, .45);
+    --icon-bg: #eef6ff;
+    --icon-text: #2f6fb5;
+    --unlocked-bg-1: rgba(168, 208, 240, .28);
+    --unlocked-bg-2: rgba(255, 255, 255, .95);
+    --unlocked-border: rgba(47, 111, 181, .50);
+    --unlocked-shadow: rgba(47, 111, 181, .20);
+    --unlocked-icon-1: #7db8ef;
+    --unlocked-icon-2: #2f6fb5;
+    --badge-bg: rgba(217, 74, 74, .12);
+    --badge-border: rgba(217, 74, 74, .40);
+    --badge-text: #b33a3a;
+    --backdrop: rgba(20, 45, 75, .42);
+    --modal-bg: #ffffff;
+    --letter-bg-1: #ffffff;
+    --letter-bg-2: #f4faff;
+    --letter-line: rgba(47, 111, 181, .16);
+    --letter-text: #1e3a5f;
+    --letter-accent: #245a96;
+    --toast-bg: rgba(255, 255, 255, .97);
+    --toast-text: #245a96;
+    --toast-border: rgba(47, 111, 181, .50);
+    --detail-bg: rgba(74, 144, 217, .08);
+    --input-bg: #f4faff;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color .45s ease, color .45s ease;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(760px 460px at 10% -8%, var(--glow-1), transparent 70%),
+      radial-gradient(720px 440px at 92% 108%, var(--glow-2), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #entryScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    background: radial-gradient(circle at 50% 45%, var(--soft), transparent 62%);
+    transition: opacity .45s ease, visibility .45s ease;
+  }
+
+  #entryScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .entry-icon {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    background:
+      radial-gradient(circle at 34% 26%, rgba(255,255,255,.5), transparent 58%),
+      linear-gradient(145deg, var(--entry-g1), var(--entry-g2) 52%, var(--entry-g3));
+    border: 1px solid rgba(255,255,255,.75);
+    box-shadow:
+      0 0 0 10px var(--soft),
+      0 0 46px var(--entry-glow),
+      0 18px 46px var(--card-shadow-2);
+    transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease;
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+
+  .entry-icon:hover {
+    transform: scale(1.07);
+    box-shadow:
+      0 0 0 12px var(--soft),
+      0 0 64px var(--entry-glow),
+      0 22px 54px var(--card-shadow-2);
+  }
+
+  .entry-icon:active { transform: scale(.97); }
+
+  @keyframes breathe {
+    0%, 100% {
+      box-shadow:
+        0 0 0 10px var(--soft),
+        0 0 46px var(--entry-glow),
+        0 18px 46px var(--card-shadow-2);
+    }
+    50% {
+      box-shadow:
+        0 0 0 14px var(--soft),
+        0 0 66px var(--entry-glow),
+        0 18px 46px var(--card-shadow-2);
+    }
+  }
+
+  .entry-icon .trophy {
+    font-size: 54px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 10px rgba(8, 90, 110, .30));
+  }
+
+  .entry-icon .label {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(8, 90, 110, .35);
+  }
+
+  .entry-hint {
+    font-size: 13px;
+    color: var(--muted-2);
+    letter-spacing: 2px;
+    animation: hintPulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes hintPulse {
+    0%, 100% { opacity: .6; }
+    50% { opacity: 1; }
+  }
+
+  #studentScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 11;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at 50% 45%, var(--soft), transparent 64%);
+    transition: opacity .4s ease, visibility .4s ease;
+  }
+
+  #studentScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .student-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px 26px 26px;
+    border-radius: 22px;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    box-shadow: 0 26px 70px var(--card-shadow-2);
+    backdrop-filter: blur(8px);
+  }
+
+  .student-box h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+
+  .student-hint {
+    margin-bottom: 22px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    letter-spacing: .5px;
+  }
+
+  .student-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 20px;
+    font-family: inherit;
+    text-align: center;
+    letter-spacing: 6px;
+    color: var(--text);
+    background: var(--input-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    -moz-appearance: textfield;
+  }
+
+  .student-input:focus {
+    background: var(--card-bg-hover);
+    border-color: var(--primary-2);
+    box-shadow: 0 0 0 3px var(--soft);
+  }
+
+  .student-input::placeholder { color: var(--muted); opacity: .7; }
+
+  .student-input::-webkit-outer-spin-button,
+  .student-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .student-submit {
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-family: inherit;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: filter .2s ease, transform .15s ease, box-shadow .25s ease;
+    box-shadow: 0 10px 26px var(--card-shadow-2);
+  }
+
+  .student-submit:hover { filter: brightness(1.06); }
+  .student-submit:active { transform: scale(.98); }
+
+  .student-error {
+    min-height: 18px;
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #e11d48;
+    letter-spacing: .5px;
+  }
+
+  #welcomeScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--backdrop);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+  }
+
+  #welcomeScreen.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .welcome-card {
+    width: 100%;
+    max-width: min(560px, calc(100vw - 32px));
+    padding: 30px 26px 24px;
+    border-radius: 22px;
+    text-align: center;
+    background: var(--modal-bg);
+    border: 1px solid var(--line);
+    box-shadow: 0 26px 70px var(--card-shadow-2);
+    transform: translateY(14px) scale(.96);
+    transition: transform .34s cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  #welcomeScreen.show .welcome-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .welcome-hi {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--muted);
+  }
+
+  .welcome-title {
+    display: block;
+    margin: 14px 0 10px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: linear-gradient(90deg, var(--header-g1), var(--header-g2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .welcome-title::-webkit-scrollbar { display: none; }
+
+  .welcome-note {
+    font-size: 12.5px;
+    letter-spacing: .5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .welcome-note::-webkit-scrollbar { display: none; }
+
+  .welcome-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-family: inherit;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px var(--card-shadow-2);
+    transition: filter .2s ease, transform .15s ease;
+  }
+
+  .welcome-btn:hover { filter: brightness(1.06); }
+  .welcome-btn:active { transform: scale(.98); }
+
+  #categoryScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    background: radial-gradient(circle at 50% 45%, var(--soft), transparent 62%);
+    transition: opacity .45s ease, visibility .45s ease;
+  }
+
+  #categoryScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cat-heading {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--muted-2);
+    margin-bottom: 2px;
+  }
+
+  .cat-student {
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    color: var(--primary-2);
+    cursor: pointer;
+    user-select: none;
+    padding: 4px 14px;
+    border-radius: 99px;
+    background: var(--soft);
+    border: 1px solid var(--line-strong);
+    transition: .2s;
+  }
+
+  .cat-student:hover {
+    background: var(--soft);
+    border-color: var(--primary-2);
+    filter: brightness(.97);
+  }
+
+  .cat-list {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .cat-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 26px;
+    border-radius: 18px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    box-shadow: 0 14px 40px var(--card-shadow), inset 0 1px 0 rgba(255,255,255,.9);
+    transition: transform .26s cubic-bezier(.34,1.56,.64,1),
+                border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+
+  .cat-bar:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: var(--line-strong);
+    background: var(--card-bg-hover);
+    box-shadow: 0 18px 50px var(--card-shadow-2), inset 0 1px 0 #fff;
+  }
+
+  .cat-bar:active { transform: scale(.98); }
+
+  .cat-name {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .cat-meta {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .5px;
+  }
+
+  .cat-arrow {
+    flex: 0 0 auto;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--primary-2);
+    transition: transform .25s ease, color .25s ease;
+  }
+
+  .cat-bar:hover .cat-arrow {
+    transform: translateX(4px);
+    color: var(--primary-3);
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 16px 80px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app-inner { width: 100%; }
+
+  .app.hide { display: none; }
+
+  .back-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--muted-2);
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px var(--card-shadow);
+    transition: .2s;
+  }
+
+  .back-btn:hover {
+    color: var(--text);
+    background: var(--card-bg-hover);
+    border-color: var(--line-strong);
+  }
+
+  .back-btn:active { transform: scale(.96); }
+
+  .header { text-align: center; margin-bottom: 28px; }
+
+  .header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, var(--header-g1), var(--header-g2), var(--header-g3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .cat-chip {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 16px;
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    color: var(--primary-3);
+    background: var(--soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+  }
+
+  .student-chip {
+    display: inline-block;
+    margin: 14px 0 0 8px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    color: var(--primary-2);
+    background: var(--soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    cursor: pointer;
+    user-select: none;
+    transition: .2s;
+  }
+
+  .student-chip:hover {
+    border-color: var(--primary-2);
+    filter: brightness(.96);
+  }
+
+  .total {
+    max-width: 460px;
+    margin: 22px auto 0;
+  }
+
+  .total-bar {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--soft);
+    overflow: hidden;
+  }
+
+  .total-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--primary-2), var(--primary), var(--header-g3), var(--primary));
+    background-size: 200% 100%;
+    transition: width .6s cubic-bezier(.4, 0, .2, 1);
+    animation: flow 4s linear infinite;
+  }
+
+  @keyframes flow { to { background-position: 200% 0; } }
+
+  .total-text {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted-2);
+    letter-spacing: .5px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 34px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    overflow: hidden;
+    user-select: none;
+    box-shadow: 0 8px 24px var(--card-shadow);
+    transition: transform .2s ease, background .25s ease,
+                border-color .25s ease, box-shadow .25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    background: var(--card-bg-hover);
+    border-color: var(--line-strong);
+    box-shadow: 0 14px 34px var(--card-shadow-2);
+  }
+
+  .card:active { transform: translateY(-1px) scale(.99); }
+
+  .icon-col {
+    flex: 0 0 auto;
+    min-width: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--icon-text);
+    background: var(--icon-bg);
+    border: 1px solid var(--line);
+    transition: all .35s ease;
+  }
+
+  .date-tag {
+    font-size: 10px;
+    line-height: 1;
+    color: var(--muted);
+    letter-spacing: 0;
+    white-space: nowrap;
+    text-align: center;
+    transition: color .3s ease;
+  }
+
+  .body { flex: 1; min-width: 0; }
+
+  .name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    transition: color .3s;
+  }
+
+  .desc {
+    margin: 5px 0 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--soft);
+    overflow: hidden;
+  }
+
+  .fill {
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--primary-2), var(--primary));
+    transition: width .5s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  .pct {
+    flex: 0 0 auto;
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 2px 9px;
+    font-size: 11px;
+    border-radius: 99px;
+    color: var(--badge-text);
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    opacity: 0;
+    transform: scale(.8);
+    transition: opacity .3s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  .card.unlocked {
+    background: linear-gradient(180deg, var(--unlocked-bg-1), var(--unlocked-bg-2));
+    border-color: var(--unlocked-border);
+    box-shadow: 0 10px 30px var(--unlocked-shadow);
+  }
+
+  .card.unlocked .icon {
+    color: #fff;
+    background: linear-gradient(135deg, var(--unlocked-icon-1), var(--unlocked-icon-2));
+    border-color: rgba(255, 255, 255, .65);
+    box-shadow: 0 0 22px var(--unlocked-shadow);
+  }
+
+  .card.unlocked .date-tag { color: var(--badge-text); }
+
+  .card.unlocked .name { color: var(--primary-3); }
+
+  .card.unlocked .fill {
+    background: linear-gradient(90deg, var(--unlocked-icon-1), var(--unlocked-icon-2));
+  }
+
+  .card.unlocked .pct { color: var(--primary-3); }
+
+  .card.unlocked .badge {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.045); }
+    100% { transform: scale(1); }
+  }
+
+  .card.just-unlocked { animation: pop .55s ease; }
+
+  .footer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 34px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 9px 22px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--muted-2);
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px var(--card-shadow);
+    transition: .2s;
+  }
+
+  .btn:hover {
+    color: var(--text);
+    background: var(--card-bg-hover);
+    border-color: var(--line-strong);
+  }
+
+  .btn:active { transform: scale(.97); }
+
+  .info-btn {
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    border-color: transparent;
+    box-shadow: 0 8px 22px var(--card-shadow-2);
+  }
+
+  .info-btn:hover {
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    border-color: transparent;
+    filter: brightness(1.05);
+  }
+
+  #infoScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--backdrop);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+  }
+
+  #infoScreen.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .letter-paper {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 34px 30px 26px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--letter-bg-1), var(--letter-bg-2));
+    box-shadow:
+      0 30px 80px var(--card-shadow-2),
+      0 0 0 1px var(--line),
+      inset 0 0 0 6px var(--soft);
+    color: var(--letter-text);
+    transform: translateX(60px) scale(.96);
+    transition: transform .38s cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  #infoScreen.show .letter-paper {
+    transform: translateX(0) scale(1);
+  }
+
+  .letter-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    line-height: 1;
+    font-family: inherit;
+    color: var(--muted-2);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .2s;
+    z-index: 2;
+  }
+
+  .letter-close:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+
+  .letter-head {
+    position: relative;
+    padding-right: 40px;
+    padding-bottom: 14px;
+    margin-bottom: 4px;
+    border-bottom: 2px solid var(--line-strong);
+  }
+
+  .letter-to {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--letter-accent);
+  }
+
+  .letter-from {
+    margin-top: 5px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  .letter-body {
+    position: relative;
+    margin: 20px 0 22px;
+    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+    font-size: 15px;
+    line-height: 32px;
+    letter-spacing: .4px;
+    color: var(--letter-text);
+    white-space: pre-wrap;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      var(--letter-line) 31px,
+      var(--letter-line) 32px
+    );
+  }
+
+  .letter-footer {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 2px solid var(--line-strong);
+  }
+
+  .letter-back {
+    padding: 9px 20px;
+    font-size: 13px;
+    font-family: inherit;
+    letter-spacing: 1px;
+    color: var(--letter-accent);
+    background: var(--soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+  }
+
+  .letter-back:hover {
+    color: var(--text);
+    border-color: var(--primary-2);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 44px;
+    transform: translate(-50%, 20px);
+    padding: 12px 24px;
+    font-size: 14px;
+    color: var(--toast-text);
+    background: var(--toast-bg);
+    border: 1px solid var(--toast-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 38px var(--card-shadow-2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+    z-index: 99;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--backdrop);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .28s ease, visibility .28s ease;
+  }
+
+  .modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 26px 24px 24px;
+    border-radius: 22px;
+    background: var(--modal-bg);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px var(--card-shadow-2);
+    transform: translateY(16px) scale(.97);
+    transition: transform .32s cubic-bezier(.34, 1.56, .64, 1),
+                border-color .3s ease, background .3s ease;
+  }
+
+  .modal-overlay.show .modal-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-card.just-unlocked { animation: modalPop .55s ease; }
+
+  @keyframes modalPop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.035); }
+    100% { transform: scale(1); }
+  }
+
+  .modal-card.unlocked {
+    background: linear-gradient(180deg, var(--unlocked-bg-1), var(--modal-bg) 62%);
+    border-color: var(--unlocked-border);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    line-height: 1;
+    font-family: inherit;
+    color: var(--muted-2);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .2s;
+  }
+
+  .modal-close:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+
+  .modal-head {
+    display: flex;
+    gap: 14px;
+    padding-right: 34px;
+  }
+
+  .modal-titles { min-width: 0; }
+
+  .modal-titles .name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .modal-card.unlocked .modal-titles .name { color: var(--primary-3); }
+
+  .modal-titles .desc {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .modal-detail {
+    margin: 20px 0 18px;
+    padding: 16px 18px;
+    font-size: 14px;
+    line-height: 1.9;
+    letter-spacing: .3px;
+    color: var(--text-2);
+    white-space: pre-wrap;
+    background: var(--detail-bg);
+    border-left: 3px solid var(--primary-2);
+    border-radius: 0 12px 12px 0;
+    transition: border-color .3s ease, color .3s ease, background .3s ease;
+  }
+
+  .modal-card.unlocked .modal-detail {
+    border-left-color: var(--primary-2);
+    color: var(--text);
+  }
+
+  .modal-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .modal-progress .bar {
+    flex: 1;
+    height: 7px;
+  }
+
+  .modal-progress .pct { font-size: 12px; }
+
+  .modal-card.unlocked .modal-progress .fill {
+    background: linear-gradient(90deg, var(--unlocked-icon-1), var(--unlocked-icon-2));
+  }
+
+  .modal-card.unlocked .modal-progress .pct { color: var(--primary-3); }
+
+  .unlock-btn {
+    width: 100%;
+    padding: 13px;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-family: inherit;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .25s ease, filter .2s ease;
+    box-shadow: 0 10px 26px var(--card-shadow-2);
+  }
+
+  .unlock-btn:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 14px 34px var(--card-shadow-2);
+  }
+
+  .unlock-btn:active:not(:disabled) { transform: scale(.98); }
+
+  .unlock-btn:disabled {
+    cursor: default;
+    color: var(--primary-2);
+    background: var(--soft);
+    border: 1px solid var(--line-strong);
+    box-shadow: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="entryScreen">
+  <div class="entry-icon" id="entryIcon" role="button" tabindex="0" aria-label="进入成就系统">
+    <span class="trophy">🏆</span>
+    <span class="label">成就系统</span>
+  </div>
+  <div class="entry-hint">点击图标进入</div>
+</div>
+
+<div id="studentScreen" class="hide">
+  <button class="back-btn" id="studentBackBtn">← 返回</button>
+  <div class="student-box">
+    <h2>请输入你的学号</h2>
+    <div class="student-hint">
+      有效范围 1 ～ 40<br>
+      输入其他学号无效
+    </div>
+    <input
+      class="student-input"
+      id="studentInput"
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      maxlength="2"
+      placeholder="1 ~ 40"
+      aria-label="学号"
+    >
+    <button class="student-submit" id="studentSubmit">确 定</button>
+    <p class="student-error" id="studentError"></p>
+  </div>
+</div>
+
+<div id="welcomeScreen" aria-hidden="true">
+  <div class="welcome-card">
+    <div class="welcome-hi">你好！</div>
+    <div class="welcome-title" id="welcomeTitle">「」</div>
+    <div class="welcome-note" id="welcomeNote"></div>
+    <button class="welcome-btn" id="welcomeBtn">进入成就</button>
+  </div>
+</div>
+
+<div id="categoryScreen" class="hide">
+  <button class="back-btn" id="backToEntryBtn">← 返回</button>
+  <div class="cat-heading">选择成就分类</div>
+  <div class="cat-student" id="catStudent"></div>
+  <div class="cat-list" id="catList"></div>
+</div>
+
+<div class="app hide" id="app">
+  <div class="app-inner">
+    <button class="back-btn" id="backBtn">← 返回</button>
+
+    <header class="header">
+      <h1>成 就 系 统</h1>
+      <p class="subtitle">ACHIEVEMENT SYSTEM</p>
+      <div>
+        <span class="cat-chip" id="catChip"></span>
+        <span class="student-chip" id="studentChip" title="点击切换学号"></span>
+      </div>
+
+      <div class="total">
+        <div class="total-bar">
+          <div class="total-fill" id="totalFill"></div>
+        </div>
+        <div class="total-text" id="totalText">已解锁 0 / 0</div>
+      </div>
+    </header>
+
+    <main class="grid" id="grid"></main>
+
+    <div class="footer">
+      <button class="btn info-btn" id="infoBtn">信 息</button>
+      <button class="btn" id="resetBtn">重置当前学号进度</button>
+    </div>
+  </div>
+</div>
+
+<div id="infoScreen" aria-hidden="true">
+  <div class="letter-paper" id="letterPaper">
+    <button class="letter-close" id="letterClose" aria-label="关闭">×</button>
+    <div class="letter-head">
+      <div class="letter-to">致 <span id="letterTo"></span></div>
+      <div class="letter-from">制作人</div>
+    </div>
+    <div class="letter-body" id="letterBody"></div>
+    <div class="letter-footer">
+      <button class="letter-back" id="letterBack">返回成就</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATEGORIES = [
+  { id: 'g8a', name: '八年级上' },
+];
+
+const ACHIEVEMENTS = [
+  {
+    id: 'a1',
+    category: 'g8a',
+    icon: '1',
+    name: '世界的第361度',
+    desc: '参加八年级上迎新晚会',
+    detail: '世界用360度画了一个圆，而我们是多出来的一度\n\n如是，世界应当有规划外的第361度',
+    target: 1,
+    date: '2026 12/31'
+  },
+  {
+    id: 'a2',
+    category: 'g8a',
+    icon: '2',
+    name: '万众瞩目',
+    desc: '在同一个课间前往三位主课老师的办公室',
+    detail: '多繁忙呐，同学',
+    target: 1,
+    date: '2026 12/24'
+  },
+  {
+    id: 'a3',
+    category: 'g8a',
+    icon: '3',
+    name: '非标准共同体',
+    desc: '在截止日期完成黑板报',
+    detail: '或许没有做出一块标准的板报，或许没能尽快地完成板报，或许每一步都有些许偏差，或许再为你带来了新的摩擦\n\n但记住呀，可敬的大家，这一次你们都将署名',
+    target: 1,
+    date: '2026 12/25'
+  },
+  {
+    id: 'a4',
+    category: 'g8a',
+    icon: '4',
+    name: '天空啊你是否知晓一切',
+    desc: '最后一次在新中初参加校运动会',
+    detail: '天空啊，你是否知晓我们的未行之路\n知晓我们的梦之所向\n知晓我们的心之所往',
+    target: 1,
+    date: '2026 10/28'
+  },
+  {
+    id: 'a5',
+    category: 'g8a',
+    icon: '5',
+    name: '水龙水龙别哭。别哭。',
+    desc: '运动会因下雨改期',
+    detail: '千万不要下雨啊！\n\n。你是说老师在求雨是吗',
+    target: 1,
+    date: '2026 10/24'
+  },
+];
+
+const STUDENT_INFO = {
+  1: {
+    theme: 'linen',
+    to: '薅羊毛',
+    body: '"三载春秋，可使名剑锈成废铁，亦能使钝器百炼成锋\n愿你保持这般锐利"',
+    title: '北地猫',
+    note: '本来打算写大地兽的。'
+  },
+  2: {
+    to: '你',
+    body: '"愿已逝的昨日没有悔恨，未至的明晨一切顺遂"',
+    title: '胡杨树',
+    note: '你本身就很合适了'
+  },
+  4: {
+    theme: 'sakura',
+    to: '你',
+    body: '"美梦多彩，理想自由"',
+    title: '小鸟',
+    note: '^^'
+  },
+  6: {
+    to: '你',
+    body: '我已经把脑细胞都放生了 我觉得它们都是有生命的 它们都需要自由',
+    title: '熟抽',
+    note: '熟了之后很抽象'
+  },
+  7: {
+    theme: 'pine',
+    to: '掌管画笔的神',
+    body: '只要不失去你的崇高，整个世界都会向你敞开',
+    title: '神',
+    note: '没有这种画技'
+  },
+  8: {
+    to: '我',
+    body: '诶',
+    title: '制作人',
+    note: '给自己写东西是会笑的'
+  },
+  9: {
+    theme: 'macaron',
+    to: '你',
+    body: '“May you the beauty of this world, always shine.”',
+    title: '毅然者',
+    note: '去追逐吧'
+  },
+  10: {
+    theme: 'macaron',
+    to: '大运（）',
+    body: '“水无定，花有尽，会相逢。不怕人生长在别离中”',
+    title: '大卡车',
+    note: '你没有胳肢窝'
+  },
+  11: {
+    to: '青鸟',
+    body: '青鸟也是幸福的象征\n愿你也如此',
+    title: '格温妮丝',
+    note: '威尔士语中，是幸福的意思'
+  },
+  12: {
+    to: '你',
+    body: '"愿你前行的路上有群星闪耀，愿你留下的足迹有百花绽放"',
+    title: '永远的你',
+    note: '我不会忘，我不会忘'
+  },
+  14: {
+    theme: 'macaron',
+    to: '你',
+    body: '世界需要七休日！',
+    title: '最忠诚的二次猿',
+    note: '一点都对'
+  },
+  15: {
+    theme: 'campus',
+    to: '亲爱的你',
+    body: '"我祝愿您在新年伊始做一个好梦，\n看到一个灿烂的日出，\n对自己的人生怀有更坚定的自信"\n——太宰治《晚年》',
+    title: '班长',
+    note: '当一辈子我们的班长吧！'
+  },
+  16: {
+    to: '纪律委员',
+    body: '“才识是岁月的冠冕，正如思念是我们共度的时间”',
+    title: '纪委',
+    note: '欢迎光临，我们永远的纪律委员'
+  },
+  17: {
+    theme: 'macaron',
+    to: 'class long',
+    body: '“早安 午安 晚安”',
+    title: 'class long',
+    note: '班长（cháng）'
+  },
+  19: {
+    theme: 'macaron-blue',
+    to: '我亲爱的朋友',
+    body: `【鸽子衔枝之年】
+天上永恒的王座到来，世界为之焕然一新。然后真王，原初的那一位开始和旧世界的主人们，七位恐怖大王开战。那恐怖的大王们是龙。
+原初的那一位造出了自己发着光的影子。而影子的数量是四。
+【法涅斯，或者原初的那一位】
+原初的那一位，或许是法涅斯。它生着羽翼，头戴王冠，从蛋中出生，难以分辨雌雄。但是世界如果要被创造，蛋壳必须被打破。法涅斯——原初的那一位——却用蛋壳隔绝了「宇宙」和「世界的缩影」。
+【衔枝后四十余年】
+四十个冬天埋葬了火，四十个夏天沸腾了海。七位大王全部被打败，七个王国全部对天上俯首称臣。原初的那一位大王开始了天地的创造。为了「我们」——它最可怜的人儿将在出现在这片大地。
+...
+…
+【衔枝的四百余年】
+山川与河流落成，大海和大洋接纳了反叛者和不从者。
+原初的那一位和一位影子制造出了飞鸟、走兽和水鱼。它们还一起制造出了花草和树木。
+最后它们造出了人。我们的先祖的数目不可知晓。
+自此时起，我们先祖和原初的那一位立约。纪年也更迭一新。`,
+    title: '挚友',
+    note: '当一辈子我的朋友吧！'
+  },
+  20: {
+    to: '你',
+    body: '“每个人在毕业前至少要学会二十种语言”',
+    title: '很会说话',
+    note: '你的情商闪瞎了我的眼'
+  },
+  21: {
+    theme: 'white-blue',
+    to: '你',
+    body: '只要不失去你的崇高，整个世界都会向你敞开',
+    title: '数学课代表',
+    note: '（虽然被撤了'
+  },
+  23: {
+    theme: 'mono',
+    to: '同桌',
+    body: '只有聪明的人才能看见我在这里写了什么',
+    title: '         ',
+    note: '只有聪明的人才能看见上面的字！'
+  },
+  24: {
+    theme: 'white-blue',
+    to: '你',
+    body: '研究表明了人的大脑在识别汉语的时候，能够自动更正语序，因此把一句话打乱顺序也不影响阅读，比如这段文字你阅读起来毫不费力，是因为我压根没有打乱',
+    title: '狙击手',
+    note: '枪枪爆头，好运连连'
+  },
+  25: {
+    theme: 'mono',
+    to: '同桌',
+    body: '只有聪明的人才能看见我在这里写了什么\n我们是双子，没有人会发现的',
+    title: '         ',
+    note: '只有聪明的人才能看见上面的字！'
+  },
+  26: {
+    theme: 'white-blue',
+    to: '你',
+    body: '“年年今日，灯明如昼。愿火不灭，愿人依旧”',
+    title: '摩托车',
+    note: '希望你以后赶着上学的脚步能像摩托车一样快'
+  },
+  27: {
+    theme: 'blue-red',
+    to: '体育委员',
+    body: '下次跑慢点',
+    title: '博尔特',
+    note: '领跑的时候别穿红牛…（红牛太快了'
+  },
+  29: {
+    theme: 'mono',
+    to: '你',
+    body: '一大波僵尸正在靠近',
+    title: '喷菇',
+    note: '烟雾报警器失望地看着你'
+  },
+  30: {
+    theme: 'pine',
+    to: '你',
+    body: '“改行是来不及了，享受这份痛苦吧”',
+    title: '毁灭菇',
+    note: '彻底疯狂'
+  },
+  32: {
+    theme: 'white-blue',
+    to: '你',
+    body: '“宣誓你不会浪费青春”',
+    title: '潮汕牛肉丸',
+    note: '咕噜咕噜滚下山'
+  },
+  33: {
+    theme: 'mono',
+    to: '你',
+    body: '不要让桌肚的眼泪成为世界上最后一滴水',
+    title: '碎纸机',
+    note: '你的桌肚好像要吐了，快救它一下吧！'
+  },
+  34: {
+    theme: 'campus',
+    to: '学习委员',
+    body: `“钟表的指针周而复始，就像人们的困惑、烦恼、软弱、摇摆不停…
+可人们依旧是要前进，就像你的指针永远落在前方”`,
+    title: 'study long',
+    note: '学长（cháng）'
+  },
+  35: {
+    theme: 'white-blue',
+    to: '你',
+    body: '只要不失去你的崇高，整个世界都会向你敞开',
+    title: '翠花',
+    note: '一切解释权归vivian所有'
+  },
+  37: {
+    theme: 'mono',
+    to: '你',
+    body: '“一鸣从此始，相望青云端”',
+    title: '酱味大鸡',
+    note: '都是同龄人我本没想'
+  },
+  38: {
+    theme: 'mono',
+    to: '大闸蟹',
+    body: '“宇宙很大，生活更大，也许以后还有缘相见”',
+    title: '大闸蟹',
+    note: '横着走'
+  },
+  39: {
+    theme: 'white-blue',
+    to: '你',
+    body: '“不管前方的路有多苦，只要走的方向正确，不管多么崎岖不平，都比现在原地更接近幸福”',
+    title: '老迟家',
+    note: '六班自由人'
+  },
+  40: {
+    theme: 'mono',
+    to: '你',
+    body: '“总有地上的生灵，敢于直面雷霆的威光”',
+    title: '枫中凌乱的男子',
+    note: '简单来说就是枫子（风姿）…不好笑吗'
+  }
+};
+
+const DEFAULT_INFO = {
+  theme: '',
+  to: '你',
+  body: '只要不失去你的崇高，整个世界都会向你敞开',
+  title: '旅人',
+  note: '尚未留下注解'
+};
+
+function getInfo(studentId) {
+  return STUDENT_INFO[studentId] || DEFAULT_INFO;
+}
+
+const INVALID_STUDENT_IDS = [3, 5, 13, 18, 22, 28, 31, 36];
+
+function isValidStudentId(n) {
+  return Number.isInteger(n)
+    && n >= 1
+    && n <= 40
+    && !INVALID_STUDENT_IDS.includes(n);
+}
+
+function applyTheme(studentId) {
+  const info = studentId != null ? getInfo(studentId) : null;
+  document.body.dataset.theme = (info && info.theme) || '';
+}
+
+const STORAGE_KEY = 'achievement-system-v2';
+let state = loadState();
+let currentCategory = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (
+        parsed &&
+        typeof parsed === 'object' &&
+        parsed.progressByStudent &&
+        typeof parsed.progressByStudent === 'object'
+      ) {
+        return {
+          studentId: typeof parsed.studentId === 'number' ? parsed.studentId : null,
+          progressByStudent: parsed.progressByStudent
+        };
+      }
+    }
+  } catch (e) {}
+  return { studentId: null, progressByStudent: {} };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function currentProgressMap() {
+  if (state.studentId == null) return {};
+  const key = String(state.studentId);
+  if (!state.progressByStudent[key]) {
+    state.progressByStudent[key] = {};
+  }
+  return state.progressByStudent[key];
+}
+
+function getProgress(id) {
+  if (state.studentId == null) return 0;
+  const map = state.progressByStudent[String(state.studentId)];
+  return (map && map[id]) || 0;
+}
+
+function isUnlocked(ach) {
+  return getProgress(ach.id) >= ach.target;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
+function achievementsOf(categoryId) {
+  return ACHIEVEMENTS.filter(a => a.category === categoryId);
+}
+
+const entryScreen = document.getElementById('entryScreen');
+const studentScreen = document.getElementById('studentScreen');
+const welcomeScreen = document.getElementById('welcomeScreen');
+const welcomeTitle = document.getElementById('welcomeTitle');
+const welcomeNote = document.getElementById('welcomeNote');
+const welcomeBtn = document.getElementById('welcomeBtn');
+const categoryScreen = document.getElementById('categoryScreen');
+const app = document.getElementById('app');
+const entryIcon = document.getElementById('entryIcon');
+const backBtn = document.getElementById('backBtn');
+const backToEntryBtn = document.getElementById('backToEntryBtn');
+const studentBackBtn = document.getElementById('studentBackBtn');
+const studentInput = document.getElementById('studentInput');
+const studentSubmit = document.getElementById('studentSubmit');
+const studentError = document.getElementById('studentError');
+const infoBtn = document.getElementById('infoBtn');
+const infoScreen = document.getElementById('infoScreen');
+const letterPaper = document.getElementById('letterPaper');
+const letterBody = document.getElementById('letterBody');
+const letterTo = document.getElementById('letterTo');
+const letterClose = document.getElementById('letterClose');
+const letterBack = document.getElementById('letterBack');
+const modalOverlay = document.getElementById('modalOverlay');
+const studentChipEl = document.getElementById('studentChip');
+const catStudentEl = document.getElementById('catStudent');
+
+function enterStudent() {
+  entryScreen.classList.add('hide');
+  app.classList.add('hide');
+  categoryScreen.classList.add('hide');
+  studentScreen.classList.remove('hide');
+
+  if (state.studentId && isValidStudentId(state.studentId)) {
+    studentInput.value = state.studentId;
+  } else {
+    studentInput.value = '';
+  }
+  studentError.textContent = '';
+  setTimeout(() => studentInput.focus(), 100);
+}
+
+function submitStudent() {
+  const raw = studentInput.value.trim();
+  if (raw === '') {
+    studentError.textContent = '请输入学号';
+    return;
+  }
+
+  const n = Number(raw);
+  if (!isValidStudentId(n)) {
+    studentError.textContent = '该学号无效，请检查后重新输入';
+    return;
+  }
+
+  studentError.textContent = '';
+  state.studentId = n;
+  if (!state.progressByStudent[String(n)]) {
+    state.progressByStudent[String(n)] = {};
+  }
+  saveState();
+
+  applyTheme(n);
+
+  studentScreen.classList.add('hide');
+  showWelcome(n);
+}
+
+studentSubmit.addEventListener('click', submitStudent);
+studentInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    submitStudent();
+  }
+});
+studentInput.addEventListener('input', () => {
+  studentError.textContent = '';
+});
+
+studentBackBtn.addEventListener('click', () => {
+  studentScreen.classList.add('hide');
+  entryScreen.classList.remove('hide');
+});
+
+function showWelcome(studentId) {
+  const info = getInfo(studentId);
+  welcomeTitle.textContent = '「' + info.title + '」';
+  welcomeNote.textContent = info.note;
+  welcomeScreen.classList.add('show');
+  welcomeScreen.setAttribute('aria-hidden', 'false');
+}
+
+function closeWelcome() {
+  welcomeScreen.classList.remove('show');
+  welcomeScreen.setAttribute('aria-hidden', 'true');
+  categoryScreen.classList.remove('hide');
+  renderCategories();
+}
+
+welcomeBtn.addEventListener('click', closeWelcome);
+welcomeScreen.addEventListener('click', e => {
+  if (e.target === welcomeScreen) closeWelcome();
+});
+
+function renderCategories() {
+  const list = document.getElementById('catList');
+  list.innerHTML = '';
+
+  if (state.studentId) {
+    catStudentEl.textContent = `当前学号：${state.studentId} · 点击切换`;
+  } else {
+    catStudentEl.textContent = '尚未输入学号 · 点击输入';
+  }
+
+  CATEGORIES.forEach(cat => {
+    const items = achievementsOf(cat.id);
+    const unlocked = items.filter(isUnlocked).length;
+
+    const bar = document.createElement('div');
+    bar.className = 'cat-bar';
+    bar.setAttribute('role', 'button');
+    bar.setAttribute('tabindex', '0');
+    bar.setAttribute('aria-label', '进入分类：' + cat.name);
+
+    bar.innerHTML = `
+      <div>
+        <div class="cat-name">${escapeHtml(cat.name)}</div>
+        <div class="cat-meta">${unlocked} / ${items.length} 已解锁</div>
+      </div>
+      <div class="cat-arrow">›</div>
+    `;
+
+    bar.addEventListener('click', () => enterApp(cat.id));
+    bar.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        enterApp(cat.id);
+      }
+    });
+
+    list.appendChild(bar);
+  });
+}
+
+catStudentEl.addEventListener('click', () => {
+  enterStudent();
+});
+
+function render(justUnlocked = []) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+
+  const items = currentCategory ? achievementsOf(currentCategory) : [];
+
+  items.forEach(ach => {
+    const current = getProgress(ach.id);
+    const unlocked = current >= ach.target;
+    const percent = Math.min(100, Math.round((current / ach.target) * 100));
+
+    const card = document.createElement('div');
+    card.className = 'card ' + (unlocked ? 'unlocked' : 'locked');
+    if (justUnlocked.includes(ach.id)) card.classList.add('just-unlocked');
+    card.dataset.id = ach.id;
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', '查看成就详情：' + ach.name);
+
+    const dateTag = ach.date
+      ? `<div class="date-tag">${escapeHtml(ach.date)}</div>`
+      : '';
+
+    card.innerHTML = `
+      <div class="badge">✓ 已解锁</div>
+      <div class="icon-col">
+        <div class="icon">${escapeHtml(ach.icon)}</div>
+        ${dateTag}
+      </div>
+      <div class="body">
+        <div class="name">${escapeHtml(ach.name)}</div>
+        <div class="desc">${escapeHtml(ach.desc)}</div>
+        <div class="bar-wrap">
+          <div class="bar"><div class="fill" style="width:${percent}%"></div></div>
+          <div class="pct">${Math.min(current, ach.target)}/${ach.target}</div>
+        </div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => openModal(ach.id));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(ach.id);
+      }
+    });
+
+    grid.appendChild(card);
+  });
+
+  updateHeader();
+}
+
+function updateHeader() {
+  const items = currentCategory ? achievementsOf(currentCategory) : [];
+  const cat = CATEGORIES.find(c => c.id === currentCategory);
+  const total = items.length;
+  const unlocked = items.filter(isUnlocked).length;
+  const percent = total ? (unlocked / total) * 100 : 0;
+
+  document.getElementById('catChip').textContent = cat ? cat.name : '';
+  studentChipEl.textContent = state.studentId
+    ? `学号 ${state.studentId} ⇄`
+    : '未登录';
+  document.getElementById('totalFill').style.width = percent + '%';
+  document.getElementById('totalText').textContent = `已解锁 ${unlocked} / ${total}`;
+}
+
+studentChipEl.addEventListener('click', () => {
+  closeModal();
+  closeInfo();
+  enterStudent();
+});
+
+function openModal(id) {
+  const ach = ACHIEVEMENTS.find(a => a.id === id);
+  if (!ach) return;
+  renderModal(ach);
+  modalOverlay.classList.add('show');
+  modalOverlay.setAttribute('aria-hidden', 'false');
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('show');
+  modalOverlay.setAttribute('aria-hidden', 'true');
+}
+
+function renderModal(ach, justUnlocked = false) {
+  const current = getProgress(ach.id);
+  const unlocked = current >= ach.target;
+  const percent = Math.min(100, Math.round((current / ach.target) * 100));
+
+  const card = document.createElement('div');
+  card.className = 'modal-card'
+    + (unlocked ? ' unlocked' : '')
+    + (justUnlocked ? ' just-unlocked' : '');
+
+  const dateTag = ach.date
+    ? `<div class="date-tag">${escapeHtml(ach.date)}</div>`
+    : '';
+
+  const detailHtml = ach.detail
+    ? `<div class="modal-detail">${escapeHtml(ach.detail)}</div>`
+    : '';
+
+  const btnLabel = unlocked ? '✓ 已解锁' : '点亮成就';
+
+  card.innerHTML = `
+    <button class="modal-close" aria-label="关闭">×</button>
+    <div class="modal-head">
+      <div class="icon-col">
+        <div class="icon">${escapeHtml(ach.icon)}</div>
+        ${dateTag}
+      </div>
+      <div class="modal-titles">
+        <div class="name">${escapeHtml(ach.name)}</div>
+        <div class="desc">${escapeHtml(ach.desc)}</div>
+      </div>
+    </div>
+    ${detailHtml}
+    <div class="modal-progress">
+      <div class="bar"><div class="fill" style="width:${percent}%"></div></div>
+      <div class="pct">${Math.min(current, ach.target)}/${ach.target}</div>
+    </div>
+    <button class="unlock-btn" ${unlocked ? 'disabled' : ''}>${btnLabel}</button>
+  `;
+
+  card.querySelector('.modal-close').addEventListener('click', closeModal);
+
+  const btn = card.querySelector('.unlock-btn');
+  btn.addEventListener('click', () => {
+    const justUnlocked = contribute(ach.id);
+    renderModal(ach, justUnlocked);
+  });
+
+  modalOverlay.innerHTML = '';
+  modalOverlay.appendChild(card);
+}
+
+function contribute(id) {
+  const ach = ACHIEVEMENTS.find(a => a.id === id);
+  if (!ach) return false;
+  if (state.studentId == null) {
+    showToast('请先输入学号');
+    return false;
+  }
+
+  const before = getProgress(id);
+  if (before >= ach.target) return false;
+
+  const map = currentProgressMap();
+  map[id] = before + 1;
+  saveState();
+
+  const after = map[id];
+  const justUnlocked = after >= ach.target;
+
+  render(justUnlocked ? [id] : []);
+
+  if (justUnlocked) {
+    showToast(`🎉 成就已解锁：${ach.name}`);
+  }
+
+  return justUnlocked;
+}
+
+function openInfo() {
+  const info = getInfo(state.studentId);
+  letterTo.textContent = info.to || '你';
+  letterBody.textContent = info.body || '';
+
+  infoScreen.classList.add('show');
+  infoScreen.setAttribute('aria-hidden', 'false');
+  letterPaper.scrollTop = 0;
+}
+
+function closeInfo() {
+  infoScreen.classList.remove('show');
+  infoScreen.setAttribute('aria-hidden', 'true');
+}
+
+infoBtn.addEventListener('click', openInfo);
+letterClose.addEventListener('click', closeInfo);
+letterBack.addEventListener('click', closeInfo);
+infoScreen.addEventListener('click', e => {
+  if (e.target === infoScreen) closeInfo();
+});
+
+function addSwipe(el, handlers) {
+  let startX = 0, startY = 0;
+
+  el.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0];
+    startX = t.clientX;
+    startY = t.clientY;
+  }, { passive: true });
+
+  el.addEventListener('touchend', e => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+
+    if (Math.abs(dx) < 70) return;
+    if (Math.abs(dx) < Math.abs(dy) * 1.5) return;
+
+    if (dx < 0 && handlers.onSwipeLeft) handlers.onSwipeLeft();
+    if (dx > 0 && handlers.onSwipeRight) handlers.onSwipeRight();
+  }, { passive: true });
+}
+
+addSwipe(app, {
+  onSwipeLeft: () => {
+    if (!modalOverlay.classList.contains('show')) openInfo();
+  }
+});
+
+addSwipe(letterPaper, {
+  onSwipeRight: closeInfo
+});
+
+function enterCategory() {
+  entryScreen.classList.add('hide');
+  app.classList.add('hide');
+  categoryScreen.classList.remove('hide');
+  document.getElementById('toast').classList.remove('show');
+  renderCategories();
+}
+
+function enterApp(categoryId) {
+  currentCategory = categoryId || (CATEGORIES[0] && CATEGORIES[0].id);
+  entryScreen.classList.add('hide');
+  categoryScreen.classList.add('hide');
+  app.classList.remove('hide');
+  render();
+}
+
+function backToCategory() {
+  closeModal();
+  closeInfo();
+  app.classList.add('hide');
+  categoryScreen.classList.remove('hide');
+  document.getElementById('toast').classList.remove('show');
+  renderCategories();
+}
+
+function backToEntry() {
+  closeModal();
+  closeInfo();
+  welcomeScreen.classList.remove('show');
+  categoryScreen.classList.add('hide');
+  entryScreen.classList.remove('hide');
+  document.getElementById('toast').classList.remove('show');
+  applyTheme(null);
+}
+
+entryIcon.addEventListener('click', enterStudent);
+entryIcon.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    enterStudent();
+  }
+});
+
+backBtn.addEventListener('click', backToCategory);
+backToEntryBtn.addEventListener('click', backToEntry);
+
+modalOverlay.addEventListener('click', e => {
+  if (e.target === modalOverlay) closeModal();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (modalOverlay.classList.contains('show')) closeModal();
+    if (infoScreen.classList.contains('show')) closeInfo();
+    if (welcomeScreen.classList.contains('show')) closeWelcome();
+  }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (state.studentId == null) {
+    showToast('请先输入学号');
+    return;
+  }
+  if (!confirm(`确定要重置学号 ${state.studentId} 的全部成就进度吗？`)) return;
+
+  state.progressByStudent[String(state.studentId)] = {};
+  saveState();
+  render();
+  showToast('已重置当前学号的进度');
+});
+
+let toastTimer = null;
+
+function showToast(message) {
+  const el = document.getElementById('toast');
+  el.textContent = message;
+  el.classList.add('show');
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+applyTheme(state.studentId);
+renderCategories();
+</script>
+</body>
+</html>
